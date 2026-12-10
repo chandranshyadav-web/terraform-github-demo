@@ -24,11 +24,13 @@ jobs:
       DEPLOY_REGION: ${{ vars.DEPLOY_REGION }}
 
     steps:
-      # Get repository files
+      # Initialize Git using the repository's SHA-256 format
       - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
 
       # Install Terraform
       - name: Set up Terraform
