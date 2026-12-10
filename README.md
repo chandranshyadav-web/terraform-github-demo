@@ -3,7 +3,7 @@
 ## Project Overview
 
 This project demonstrates Infrastructure as Code (IaC) using Terraform to provision Azure resources and automate configuration validation using GitHub Actions.
-
+The project also uses GitHub Actions to automate Terraform formatting checks, configuration validation, repository variable and secret verification, and build artifact generation whenever changes are pushed or a pull request is created.
 ## Azure Infrastructure
 
 The Terraform configuration provisions:
