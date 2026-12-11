@@ -59,6 +59,7 @@ jobs:
 
       # Verify repository secrets without exposing values
       - name: Verify repository secrets
+        if: github.actor != 'dependabot[bot]'
         env:
           DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
           DEMO_API_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
