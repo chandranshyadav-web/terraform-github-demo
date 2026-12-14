@@ -64,4 +64,10 @@ terraform fmt -recursive
 terraform validate
 terraform plan
 terraform apply
+
+## Security and Dependency Management
+
+- Dependabot monitors project dependencies.
+- Checkov scans Terraform infrastructure.
+- GitHub Actions validates Terraform configuration.
 ```
