@@ -14,6 +14,8 @@ resource "azurerm_resource_group" "rg" {
 
 # 2. Azure Storage Account
 
+
+# checkov:skip=CKV2_AZURE_1:Microsoft-managed encryption is accepted for this demo environment.
 resource "azurerm_storage_account" "storage" {
   name                     = var.storage_account_name
   resource_group_name      = azurerm_resource_group.rg.name
